@@ -1,0 +1,394 @@
+/*importing google fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;1,700&family=Miniver&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Lobster Two", sans-serif;
+}
+
+:root{
+  /*Colors*/
+  --white-color: #fff;
+  --dark-color: #000;
+    --primary-color: #3b141c;
+    --secondary-color: #f3b421;
+    --light-pink-color: #faf4f5;
+    --medium-grey-color: #ccc;
+
+    /*Font Sizes*/
+    --font-size-small: 0.8rem;
+    --font-size-normal: 1rem;
+    --font-size-medium: 1.12rem;
+    --font-size-large: 1.5rem;
+    --font-size-xlarge: 2rem;
+    --font-size-xxlarge: 2.3rem;
+
+    /*Font Weights*/
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semi-bold: 600;
+    --font-weight-bold: 700;
+
+    /*Border Radius*/
+    --border-radius-small: 8px;
+    --border-radius-medium: 30px;
+    --border-radius-circle: 50%;
+
+    /*Site max width*/
+    --site-max-width: 1300px;
+}
+
+/*styling for whole website*/
+
+ul{
+    list-style: none;   
+}
+
+a{
+    text-decoration: none;
+}
+
+button{
+    cursor: pointer;
+    border: none;
+    background :none;
+}
+
+img{
+    width: 100%;
+}
+
+.section-content{
+    max-width: var(--site-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title{
+    text-align: center;
+    padding:60px 0 100px;
+     text-transform: uppercase;
+    font-size: var(--font-size-xxlarge);}
+
+.section-title::after{
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    margin: 10px auto 0;
+    background: var(--secondary-color);
+    border-radius: var(--border-radius-small);
+}
+
+/*Navbar styling*/
+
+header {
+    position:fixed;
+    width:100%;
+    z-index: 5;
+    background: var(--primary-color);
+}
+
+header .navbar {
+    display: flex;
+    padding: 20px;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .nav-logo .logo-text {
+    color: var(--white-color);
+    font-size: var(--font-size-xlarge);
+    font-weight: var(--font-weight-light); /* Fixed: changed 'semibold' to valid variable 'light' or use a number like 600 */
+}
+
+/* Flexbox layout for the menu container */
+.navbar .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+
+/* FIX: Explicitly target anchor tags 'a' within the menu 
+   to override default browser blue 
+*/
+.navbar .nav-menu a,
+.navbar .nav-menu .navlink {
+    display: inline-block; 
+    padding: 10px 18px;
+    color: var(--white-color) !important; /* !important ensures browser defaults are overridden */
+    font-size: var(--font-size-medium);
+    border-radius: var(--border-radius-medium);
+    transition: 0.3s ease;
+}
+
+/* Hover effects */
+.navbar .nav-menu a:hover,
+.navbar .nav-menu .navlink:hover {
+    color: var(--primary-color) !important;
+    background: var(--secondary-color);
+    transition: 0.3s ease;
+}
+.navbar :where(#menu-close-button, #menu-open-button){
+    display: none;
+}
+/*hero section styling*/
+.hero-section {
+    min-height: 100vh;
+    background: var(--primary-color);
+}
+
+.hero-section .section-content{
+    display:flex;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--white-color);
+    justify-content: space-between;
+}
+/* Keeps the text and image split 50/50 and prevents them from squishing */
+.hero-details, .hero-image-wrapper {
+    flex: 1;
+    width: 50%;
+}
+
+/* Makes sure the pastry image stays crisp and drops into a circular shape if desired */
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--border-radius-small);
+}
+.hero-section .hero-details .title{
+    font-size:var(--font-size-xxlarge);
+    color: var(--secondary-color);
+    font-family: "miniver",sans-serif;
+}
+
+.hero-section .hero-details .subtitle{
+    margin-top: 8px;
+    max-width:70%;
+    font-size: var(--font-size-xlarge);
+    font-weight:var(--font-weight-semi-bold);
+}
+.hero-section .hero-details .description{
+    max-width: 700px;
+    margin :24px 0 40px;
+    font-size: var(--font-size-medium);
+     font-family: "lobster",sans-serif;
+}
+
+.hero-section .hero-details .description {
+    writing-mode: horizontal-tb;
+}
+.hero-section .hero-details .button{
+    gap :23px;
+}
+
+.hero-section .hero-details .button{
+    padding:10px 26px;
+    border: 2px solid transparent;
+    color: var(--primary-color);
+    border-radius: var(--border-radius-medium);
+    background:var(--secondary-color);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease;
+}
+.hero-section .hero-details .button:hover,
+.hero-section .hero-details .contact-us{
+    color:var(--white-color);
+    border-color: var(--white-color);
+    background : transparent;
+
+}
+.hero-section .hero-details .contact-us:hover{
+    color:var(--primary-color);
+    border-color: var(--secondary-color);
+    background : var(--secondary-color);
+
+}
+.hero-section .hero-image-wrapper{
+    max-width: 500px;
+    margin-right: 30px;
+}
+
+#menu-open-button,
+#menu-close-button{
+    display: none;
+}
+
+/*About section styling*/
+
+.about-section{
+    padding: 120px 0;
+    background: var(--light-pink-color);
+}
+
+.about-section.section-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+.about-section .about-image-wrapper.about image{
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius-circle);
+}
+
+.about-section.about-details.section-title{
+  padding: 0;
+}
+
+.about-section.about-details{
+    max-width: 50%;
+}
+
+.about-section.about-details.text{
+    line-height: 30px;
+    margin :50px 0 30px;
+    text-align: center;
+    font-size: var(--font-size-medium);
+
+}
+.about-section.social-link-list{
+    display: flex;
+     gap: 20px;
+    justify-content: center;
+}
+.about-section.social-link-list.social-link{
+color: var(--primary-color);
+font-size: var(--font-size-xlarge);
+transition: 0.2s ease;
+}
+.about-section.social-link-list.social-link:hover{
+    color: var(--secondary-color);
+
+}
+
+/* LET'S MAKE IT RESPONSIVE FOR 900px */
+
+
+
+
+@media screen and (max-width: 900px)
+ {
+
+    /* for adjusting font size on small screen */
+    :root{
+        --font-size-medium: 1rem;
+        --font-size-large: 1.3rem;
+        --font-size-xlarge: 1.5rem;
+        --font-size-xxlarge: 1.8rem;
+    }
+
+    body.show-mobile-menu header::before{
+        content:"";
+        position: fixed;
+        left:0;
+        height:100%;
+        width:100%;
+        backdrop-filter: blur(5px);
+        background:rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar :where(#menu-close-button, #menu-open-button){
+        font-size: var(--font-size-large);
+        display: block;
+    }
+
+    .navbar #menu-close-button{
+        position: absolute;
+        right: 30px;
+        top: 30px;
+        color: var(--dark-color);
+    }
+
+    .navbar #menu-open-button{
+        color: var(--white-color);
+    }
+
+    .navbar .nav-menu{
+        position: fixed;
+        left: -300px;
+        top: 0;
+        width: 300px;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+        background: var(--white-color);
+        transition: left 0.3s ease;
+    }
+
+    body.show-mobile-menu .navbar .nav-menu{
+       left: 0px; 
+    }
+    .navbar .nav-menu .nav-link{
+        color: var(--dark-color);
+        display: block;
+        margin-top: 17px;
+        font-size: var(--font-size-large);
+    }
+
+    .hero-section .section-content{
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-details.section-title{
+        font-size: var(--font-size-xlarge);
+    }
+    .hero-image-wrapper{
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-section .hero-details .subtitle{
+        max-width: 100%;
+    }
+    .hero-section .section-content{
+    
+        gap: 50px;
+        text-align: center;
+        padding: 30px 20px 20px;
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .hero-section .hero-details :is(.subtitle,.description).about-section.about-details{
+        max-width: 100%;   
+    }
+
+     .hero-section .hero-details .buttons{
+        justify-content: center;
+        
+     }
+     .hero-section .hero-image-wrapper{
+        max-width: 270px;
+        margin-right: 0;
+     }  
+     
+     .about-section.section-content{
+         gap: 70px;
+        flex-direction: column-reverse;
+        text-align: center;
+     }
+
+     .about-section.about-image-wrappe.about-image{
+        width:100px;
+        height: 100px;
+        max-width: 250px;
+        aspect-ratio: 1;
+     }
+}
+
+
+
+
